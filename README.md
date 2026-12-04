@@ -27,12 +27,31 @@
 
 <img src="flow.png" alt="FLow" width="70%">
 
----
 ## Run commands
 
 ```
 g++ -std=c++17 -Wall -Wextra main.cpp Node.cpp Network.cpp Simulator.cpp -o simulator
 ```
+
+### Docker Run Commands
+
+1. build and start all 3 nodes
+```docker compose up --build -d```
+
+2. check status and logs
+```docker compose ps```
+```docker compose logs -f```
+
+3. use the counter
+```
+curl -X POST localhost:8003/increment   # increment on node3 (tier 2)
+curl localhost:8001/fetch               # read the value on node1 (tier 0)
+curl localhost:8002/state               # full internal state (slots, tokens, sck, dck)
+```
+
+4. stop and remove everything
+```docker compose down```
+
 
 ## References
 
